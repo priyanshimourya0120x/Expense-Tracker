@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div>
+            <span class="small-title">PERSONAL FINANCE</span>
+            <h1>Expense Tracker</h1>
+            <p>Manage your income and expenses easily.</p>
+        </div>
+
+        <div class="wallet-icon">💳</div>
+    </header>
+
+
+    <!-- BALANCE -->
+    <section class="balance-card">
+        <div>
+            <span>Total Balance</span>
+            <h2 id="balance">₹0</h2>
+        </div>
+
+        <div class="balance-icon">
+            💰
+        </div>
+    </section>
+
+
+    <!-- SUMMARY -->
+    <section class="summary">
+
+        <div class="summary-card income-card">
+            <div class="summary-icon">↑</div>
+
+            <div>
+                <span>Income</span>
+                <h3 id="income">₹0</h3>
+            </div>
+        </div>
+
+        <div class="summary-card expense-card">
+            <div class="summary-icon">↓</div>
+
+            <div>
+                <span>Expense</span>
+                <h3 id="expense">₹0</h3>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ADD TRANSACTION -->
+    <section class="form-card">
+
+        <div class="section-heading">
+            <h2>Add Transaction</h2>
+            <span>+</span>
+        </div>
+
+        <form id="transactionForm">
+
+            <div class="form-group">
+                <label>Transaction Name</label>
+                <input
+                    type="text"
+                    id="text"
+                    placeholder="e.g. Salary, Food, Shopping"
+                    required
+                >
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="1"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label>Type</label>
+
+                    <select id="type">
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Category</label>
+
+                    <select id="category">
+
+                        <option value="Salary">Salary</option>
+                        <option value="Food">Food</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Education">Education</option>
+                        <option value="Health">Health</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Date</label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button type="submit" class="add-btn">
+                <span>+</span> Add Transaction
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- TRANSACTIONS -->
+    <section class="transactions-card">
+
+        <div class="transactions-header">
+
+            <div>
+                <h2>Transactions</h2>
+                <p id="transactionCount">0 transactions</p>
+            </div>
+
+
+            <div class="filters">
+
+                <button class="filter active" data-filter="all">
+                    All
+                </button>
+
+                <button class="filter" data-filter="income">
+                    Income
+                </button>
+
+                <button class="filter" data-filter="expense">
+                    Expense
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div id="transactionList" class="transaction-list">
+
+            <div class="empty-state">
+
+                <div class="empty-icon">📊</div>
+
+                <h3>No transactions yet</h3>
+
+                <p>
+                    Add your first transaction to start tracking
+                    your money.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
